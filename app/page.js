@@ -16,6 +16,7 @@ import ScrollCardArchive from "@/components/scroll-card-archive";
 import TrophyCabinet from "@/components/trophy-cabinet";
 import ExperienceTimeline from "@/components/experience-timeline";
 import GitHubActivity from "@/components/github-activity";
+import SocialPosts from "@/components/social-posts";
 import SectionTracker from "@/components/section-tracker";
 import { ParallaxBox, ScrollTextMask, StickyStackCard } from "@/components/scroll-effects";
 import { Reveal } from "@/components/motion-primitives";
@@ -316,6 +317,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* 12.1 ACT 07.1 — Social posts, embedded from LinkedIn */}
+      <SocialPosts />
 
       {/* 13. ACT 08 — Electric Cobalt CTA + Directory + Bookmark + Colophon */}
       <div id="contact-cta">

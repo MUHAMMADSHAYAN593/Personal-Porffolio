@@ -1,29 +1,52 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ModeToggle } from "@/components/theme-btn";
 import { usePortfolioUX } from "@/components/portfolio-ux-provider";
 import { ArrowUpRight, Menu, Volume2, VolumeX, X } from "lucide-react";
 
-const navLinks = [
-  { name: "Overview", href: "/", num: "01" },
-  { name: "Work", href: "/projects", num: "02" },
-  { name: "About", href: "/about", num: "03" },
-  { name: "Writing", href: "/blog", num: "04" },
-  { name: "Contact", href: "/contact", num: "05" },
+const primaryLinks = [
+  { name: "Work", href: "/projects" },
+  { name: "Writing", href: "/blog" },
+  { name: "About", href: "/about" },
+];
+
+const menuLinks = [
+  ...primaryLinks,
+  { name: "Contact", href: "/contact" },
 ];
 
 export default function Navbar() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const lastScrollY = useRef(0);
   const { soundEnabled, toggleSound, playTick, playPop } =
     usePortfolioUX();
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 12);
+    lastScrollY.current = window.scrollY;
+
+    const handleScroll = () => {
+      const y = window.scrollY;
+      const delta = y - lastScrollY.current;
+
+      setScrolled(y > 12);
+
+      // Always reveal near the top of the page.
+      if (y < 72) {
+        setHidden(false);
+      } else if (Math.abs(delta) > 6) {
+        // Scrolling down tucks the bar away, scrolling up brings it back.
+        setHidden(delta > 0);
+      }
+
+      lastScrollY.current = y;
+    };
+
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
@@ -33,9 +56,18 @@ export default function Navbar() {
     setMenuOpen(false);
   }, [pathname]);
 
+  const navHidden = hidden && !menuOpen;
+
   return (
-    <header className="fixed top-3.5 inset-x-0 z-40 pointer-events-none px-3 sm:px-6">
-      <div className="mx-auto max-w-[1160px] flex justify-center">
+    <header
+      inert={navHidden ? true : undefined}
+      className={`fixed top-3.5 inset-x-0 z-40 pointer-events-none px-3 sm:px-6 transition-[translate,opacity] duration-300 ease-out will-change-transform ${
+        navHidden
+          ? "-translate-y-[150%] opacity-0"
+          : "translate-y-0 opacity-100"
+      }`}
+    >
+      <div className="mx-auto max-w-[1040px] flex justify-center">
         <div
           className={`pointer-events-auto w-full flex items-center justify-between h-14 px-2.5 sm:px-3.5 rounded-full border backdrop-blur-xl transition-all duration-300 ${
             scrolled
@@ -43,8 +75,8 @@ export default function Navbar() {
               : "bg-[var(--card)]/35 border-white/35 dark:border-white/15 shadow-[0_8px_28px_-8px_rgba(0,0,0,0.18)]"
           }`}
         >
-          {/* Left: Brand Logo Badge + Desktop Section Links (matches Image 0 navbar) */}
-          <div className="flex items-center gap-4 min-w-0">
+          {/* Left: Brand Badge + Primary Navigation */}
+          <div className="flex items-center gap-5 min-w-0">
             <Link
               href="/"
               onClick={() => playPop()}
@@ -53,16 +85,22 @@ export default function Navbar() {
               <span className="tracking-tight uppercase">SHAYAN&apos;S FOLIO</span>
             </Link>
 
-            <nav className="hidden xl:flex items-center gap-3.5 text-[11px] font-medium text-[var(--foreground)]/80">
-              <Link href="/#work" onMouseEnter={() => playTick()} className="hover:text-[var(--foreground)] transition-colors">Work</Link>
-              <Link href="/#sites" onMouseEnter={() => playTick()} className="hover:text-[var(--foreground)] transition-colors">Sites</Link>
-              <Link href="/#transit" onMouseEnter={() => playTick()} className="hover:text-[var(--foreground)] transition-colors">Open source</Link>
-              <Link href="/#motion" onMouseEnter={() => playTick()} className="hover:text-[var(--foreground)] transition-colors">Motion</Link>
-              <Link href="/#capabilities" onMouseEnter={() => playTick()} className="hover:text-[var(--foreground)] transition-colors">Systems</Link>
-              <Link href="/#archive" onMouseEnter={() => playTick()} className="hover:text-[var(--foreground)] transition-colors">Index</Link>
-              <Link href="/#trophies" onMouseEnter={() => playTick()} className="hover:text-[var(--foreground)] transition-colors">Trophies</Link>
-              <Link href="/blog" onMouseEnter={() => playTick()} className="hover:text-[var(--foreground)] transition-colors">Writing</Link>
-              <Link href="/contact" onMouseEnter={() => playTick()} className="hover:text-[var(--foreground)] transition-colors">Contact</Link>
+            <nav className="hidden md:flex items-center gap-5 text-xs font-medium text-[var(--foreground)]/75">
+              {primaryLinks.map((link) => {
+                const isActive = pathname.startsWith(link.href);
+                return (
+                  <Link
+                    key={link.name}
+                    href={link.href}
+                    onMouseEnter={() => playTick()}
+                    className={`transition-colors hover:text-[var(--foreground)] ${
+                      isActive ? "text-[var(--foreground)] font-semibold" : ""
+                    }`}
+                  >
+                    {link.name}
+                  </Link>
+                );
+              })}
             </nav>
           </div>
 
@@ -73,8 +111,8 @@ export default function Navbar() {
               type="button"
               onClick={toggleSound}
               aria-pressed={soundEnabled}
-              aria-label={soundEnabled ? "Mute UI sounds" : "Enable tactile UI sounds"}
-              title={soundEnabled ? "Sound: On" : "Sound: Off"}
+              aria-label={soundEnabled ? "Mute UI sounds and haptics" : "Enable tactile UI sounds and haptics"}
+              title={soundEnabled ? "Sound & haptics: On" : "Sound & haptics: Off"}
               className={`w-9 h-9 rounded-full border flex items-center justify-center transition-colors cursor-pointer ${
                 soundEnabled
                   ? "border-[var(--accent)]/60 bg-[var(--card)]/75 text-[var(--accent)]"
@@ -103,7 +141,7 @@ export default function Navbar() {
               Let&apos;s build
             </Link>
 
-            {/* Menu Pill Trigger */}
+            {/* Mobile Menu Trigger */}
             <button
               type="button"
               onClick={() => {
@@ -112,32 +150,32 @@ export default function Navbar() {
               }}
               aria-expanded={menuOpen}
               aria-label={menuOpen ? "Close menu" : "Open menu"}
-              className="inline-flex items-center gap-2 h-9 px-3.5 rounded-full border border-[var(--border-strong)]/60 bg-[var(--card)]/65 hover:bg-[var(--card)] text-xs font-medium text-[var(--foreground)] transition-colors cursor-pointer"
+              className="md:hidden inline-flex items-center gap-2 h-9 px-3.5 rounded-full border border-[var(--border-strong)]/60 bg-[var(--card)]/65 hover:bg-[var(--card)] text-xs font-medium text-[var(--foreground)] transition-colors cursor-pointer"
             >
               <span>Menu</span>
               {menuOpen ? <X className="w-3.5 h-3.5" /> : <Menu className="w-3.5 h-3.5" />}
             </button>
 
-            {/* Sleek Dropdown Navigation Popover */}
+            {/* Mobile Dropdown Navigation */}
             <div
-              className={`absolute right-0 top-13 w-60 rounded-2xl border border-[var(--border-strong)] bg-[var(--card)]/90 backdrop-blur-xl p-2 shadow-2xl transition-[opacity,transform] duration-200 origin-top-right ${
+              className={`md:hidden absolute right-0 top-13 w-60 rounded-2xl border border-[var(--border-strong)] bg-[var(--card)] p-2 shadow-2xl transition-[opacity,scale,translate] duration-200 origin-top-right ${
                 menuOpen
                   ? "opacity-100 scale-100 translate-y-0 pointer-events-auto"
                   : "opacity-0 scale-95 -translate-y-1 pointer-events-none"
               }`}
             >
               <div className="space-y-0.5">
-                {navLinks.map((link) => {
-                  const isActive =
-                    link.href === "/"
-                      ? pathname === "/"
-                      : pathname.startsWith(link.href);
+                {menuLinks.map((link, index) => {
+                  const isActive = pathname.startsWith(link.href);
                   return (
                     <Link
                       key={link.name}
                       href={link.href}
                       onMouseEnter={() => playTick()}
-                      onClick={() => playPop()}
+                      onClick={() => {
+                        playPop();
+                        setMenuOpen(false);
+                      }}
                       className={`flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition-colors ${
                         isActive
                           ? "bg-[var(--surface-subtle)] text-[var(--foreground)] font-semibold"
@@ -146,7 +184,7 @@ export default function Navbar() {
                     >
                       <span className="flex items-center gap-2.5">
                         <span className="font-mono text-[10px] opacity-55">
-                          {link.num}
+                          {String(index + 1).padStart(2, "0")}
                         </span>
                         <span>{link.name}</span>
                       </span>
