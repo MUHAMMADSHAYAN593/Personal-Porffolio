@@ -5,7 +5,7 @@ import { ChevronUp } from "lucide-react";
 import { usePortfolioUX } from "@/components/portfolio-ux-provider";
 
 const SECTIONS = [
-  { id: "hero-cover", act: "ACT 00", label: "Ta-da!", pillBg: "#111113", pillFg: "#FFFFFF", dot: "#FACC15" },
+  { id: "hero-cover", act: "ACT 00", label: "The intro", pillBg: "#111113", pillFg: "#FFFFFF", dot: "#FACC15" },
   { id: "hero", act: "ACT 01", label: "Hello", pillBg: "#111113", pillFg: "#FFFFFF", dot: "#FACC15" },
   { id: "act-making", act: "ACT 02", label: "The making", pillBg: "#EF532D", pillFg: "#FFFFFF", dot: "#FACC15" },
   { id: "capabilities", act: "ACT 03", label: "Systems", pillBg: "#2455FF", pillFg: "#FFFFFF", dot: "#FFFFFF" },
@@ -13,6 +13,7 @@ const SECTIONS = [
   { id: "trophies", act: "ACT 05", label: "Milestones", pillBg: "#09B66D", pillFg: "#FFFFFF", dot: "#FFFFFF" },
   { id: "activity", act: "ACT 06", label: "Telemetry", pillBg: "#111113", pillFg: "#FFFFFF", dot: "#38BDF8" },
   { id: "journal", act: "ACT 07", label: "Writing", pillBg: "#0B0E1E", pillFg: "#FFFFFF", dot: "#FACC15" },
+  { id: "social", act: "ACT 07.1", label: "The feed", pillBg: "#0A66C2", pillFg: "#FFFFFF", dot: "#FFFFFF" },
   { id: "contact-cta", act: "ACT 08", label: "Work with me", pillBg: "#2563EB", pillFg: "#FFFFFF", dot: "#FFFFFF" },
 ];
 

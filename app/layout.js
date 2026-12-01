@@ -1,4 +1,5 @@
 import "./globals.css";
+import "@/components/hero-cover.css";
 import Navbar from "./components/Navbar";
 import AmbientBackdrop from "@/components/ambient-backdrop";
 import PointerFollower from "@/components/pointer-follower";

@@ -3,9 +3,11 @@
 import * as React from "react";
 import { Sun, Moon } from "lucide-react";
 import { useTheme } from "next-themes";
+import { usePortfolioUX } from "@/components/portfolio-ux-provider";
 
 export function ModeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
+  const { playPop } = usePortfolioUX();
   const [mounted, setMounted] = React.useState(false);
 
   React.useEffect(() => {
@@ -13,6 +15,7 @@ export function ModeToggle() {
   }, []);
 
   const toggleTheme = () => {
+    playPop();
     setTheme(resolvedTheme === "dark" ? "light" : "dark");
   };
 

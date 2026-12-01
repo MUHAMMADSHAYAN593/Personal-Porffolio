@@ -18,6 +18,19 @@ export function PortfolioUXProvider({ children }) {
   const [soundEnabled, setSoundEnabled] = useState(true);
   const audioCtxRef = useRef(null);
 
+  /* Micro-haptics ride along with the UI sounds. Vibration is a no-op on
+     devices/browsers that don't expose it (notably iOS Safari). */
+  const vibrate = useCallback((pattern) => {
+    if (typeof navigator === "undefined" || typeof navigator.vibrate !== "function") {
+      return;
+    }
+    try {
+      navigator.vibrate(pattern);
+    } catch {
+      // Ignore vibration calls blocked by the browser.
+    }
+  }, []);
+
   const getCtx = useCallback(() => {
     if (typeof window === "undefined") return null;
     if (!audioCtxRef.current) {
@@ -76,40 +89,42 @@ export function PortfolioUXProvider({ children }) {
 
   const playPop = useCallback(() => {
     playTone(340, 560, 0.055, 0.035, "sine");
-  }, [playTone]);
+    if (soundEnabled) vibrate(12);
+  }, [playTone, soundEnabled, vibrate]);
 
   const playSuccess = useCallback(() => {
     if (!soundEnabled) return;
     playTone(523.25, 659.25, 0.07, 0.03, "sine");
     setTimeout(() => playTone(659.25, 783.99, 0.09, 0.025, "sine"), 55);
-  }, [soundEnabled, playTone]);
+    vibrate([10, 28, 14]);
+  }, [soundEnabled, playTone, vibrate]);
 
   const toggleSound = useCallback(() => {
-    setSoundEnabled((prev) => {
-      const next = !prev;
-      if (next) {
-        const ctx = getCtx();
-        if (ctx) {
-          try {
-            const now = ctx.currentTime;
-            const osc = ctx.createOscillator();
-            const gain = ctx.createGain();
-            osc.type = "sine";
-            osc.frequency.setValueAtTime(440, now);
-            osc.frequency.exponentialRampToValueAtTime(660, now + 0.06);
-            gain.gain.setValueAtTime(0.001, now);
-            gain.gain.exponentialRampToValueAtTime(0.03, now + 0.01);
-            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.07);
-            osc.connect(gain);
-            gain.connect(ctx.destination);
-            osc.start(now);
-            osc.stop(now + 0.08);
-          } catch {}
-        }
+    const next = !soundEnabled;
+    setSoundEnabled(next);
+    vibrate(next ? [12, 24, 12] : 10);
+
+    if (next) {
+      const ctx = getCtx();
+      if (ctx) {
+        try {
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(440, now);
+          osc.frequency.exponentialRampToValueAtTime(660, now + 0.06);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(0.03, now + 0.01);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.07);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.08);
+        } catch {}
       }
-      return next;
-    });
-  }, [getCtx]);
+    }
+  }, [soundEnabled, getCtx, vibrate]);
 
   return (
     <UXContext.Provider

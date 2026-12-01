@@ -92,6 +92,21 @@ export default function AboutPage() {
     },
   ];
 
+  const fieldNotes = [
+    {
+      src: "/images/campus-portrait.webp",
+      alt: "Muhammad Shayan in a black suit in front of the DHA Suffa University building",
+      caption: "On campus · DHA Suffa University",
+      meta: "01 / 02",
+    },
+    {
+      src: "/images/workspace-portrait.webp",
+      alt: "Muhammad Shayan at his developer workspace with a Build Ship Iterate sign",
+      caption: "In the studio · Karachi",
+      meta: "02 / 02",
+    },
+  ];
+
   return (
     <main className="min-h-screen pt-24 md:pt-28">
       <div className="editorial-container">
@@ -177,6 +192,48 @@ export default function AboutPage() {
               </div>
             </div>
           </div>
+        </section>
+
+        {/* Field notes — campus + studio */}
+        <section className="py-10 md:py-14 border-b border-[var(--border)]">
+          <Reveal>
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+              <div>
+                <div className="text-[10px] font-mono uppercase tracking-[0.18em] text-[var(--muted-foreground)] mb-1">
+                  Field notes · 2026
+                </div>
+                <h2 className="text-xl md:text-2xl font-bold tracking-tight text-[var(--foreground)]">
+                  Where the work happens<span className="text-[var(--accent)]">.</span>
+                </h2>
+              </div>
+              <p className="text-[10px] font-mono uppercase tracking-[0.16em] text-[var(--muted-foreground)]">
+                Campus / Studio
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              {fieldNotes.map((photo) => (
+                <figure
+                  key={photo.src}
+                  className="group overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)]"
+                >
+                  <div className="relative aspect-[4/3] overflow-hidden bg-[var(--surface-subtle)]">
+                    <Image
+                      src={photo.src}
+                      alt={photo.alt}
+                      fill
+                      unoptimized
+                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                    />
+                  </div>
+                  <figcaption className="flex items-center justify-between gap-3 px-4 py-3 font-mono text-[11px] text-[var(--muted-foreground)]">
+                    <span>{photo.caption}</span>
+                    <span className="tabular-nums">{photo.meta}</span>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </Reveal>
         </section>
 
         {/* Technical Skills */}
