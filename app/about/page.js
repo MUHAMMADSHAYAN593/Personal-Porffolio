@@ -6,9 +6,9 @@ import { CopyAction, Reveal } from "@/components/motion-primitives";
 import { ArrowUpRight, ArrowRight, Award, CheckCircle2, Phone, Mail } from "lucide-react";
 
 export const metadata = {
-  title: "About | Muhammad Shayan — AI/ML & Full-Stack Engineer",
+  title: "About Muhammad Shayan — AI/ML & LLM Developer",
   description:
-    "AI/ML student at DHA Suffa University building multi-agent AI systems and full-stack web applications. Frontend Developer at DHA Head Office.",
+    "Muhammad Shayan is an AI/ML undergraduate and developer in Karachi, Pakistan, building Python machine-learning applications, LLM workflows, and web interfaces.",
 };
 
 export default function AboutPage() {
@@ -120,20 +120,19 @@ export default function AboutPage() {
               </div>
 
               <h1 className="hero-enter hero-enter-2 text-4xl sm:text-5xl font-bold tracking-tight text-[var(--foreground)] mb-6 leading-tight">
-                AI/ML Student &amp; Full-Stack Engineer
+                AI/ML Developer · LLM &amp; Agentic AI
               </h1>
 
               <div className="hero-enter hero-enter-3 space-y-4 text-base md:text-lg text-[var(--muted-foreground)] leading-relaxed max-w-2xl">
                 <p>
-                  AI/ML student at DHA Suffa University building multi-agent AI systems and
-                  full-stack web applications. Recent work includes an autonomous literature
-                  synthesis pipeline in Python and Presidium, a decision-driven governance
-                  simulation with a supervised ML grading engine.
+                  I study Artificial Intelligence at DHA Suffa University and build practical AI/ML applications,
+                  LLM-powered tools, and agentic workflows. Recent projects include a Python research
+                  pipeline and machine-learning applications built as coursework and independent projects.
                 </p>
                 <p>
-                  Core stack: React, Next.js, and Node.js on the product side; Python, NumPy,
-                  Pandas, and Scikit-learn for AI and machine learning. Competitive programmer
-                  focused on algorithms and practical systems.
+                  My primary focus is Python, machine learning, generative AI, and agentic application workflows.
+                  I also use React and Next.js to build interfaces for software products. My work is
+                  application engineering and model integration, not original foundation-model research.
                 </p>
               </div>
 
@@ -379,7 +378,7 @@ export default function AboutPage() {
               Explore the interactive case studies
             </h3>
             <p className="text-xs md:text-sm text-[var(--muted-foreground)]">
-              Inspect architecture diagrams, live deployments, and product demos across 21 projects.
+              Explore project case studies, implementation notes, and live demos where a deployment is available.
             </p>
           </div>
           <Link
