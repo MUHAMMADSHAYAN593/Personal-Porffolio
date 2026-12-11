@@ -60,7 +60,7 @@ export default function Home() {
         prefix="Things with my"
         highlight="fingerprints"
         suffix="on them."
-        description="Six featured AI & WebGL systems, twelve interactive builds, seven live transit lines, and screen proofs showing them running in production."
+        description="Selected AI and software projects, interactive case-study walkthroughs, and implementation notes. Live deployments are linked separately where available."
         anchors={[
           { code: "2.1", label: "Selected work", href: "#work" },
           { code: "2.2", label: "Sites & apps", href: "#sites" },
@@ -90,7 +90,7 @@ export default function Home() {
                   Stuff I couldn&apos;t stop building<span className="text-[#EF532D]">.</span>
                 </h2>
                 <p className="text-sm text-[var(--muted-foreground)] mt-2">
-                  Six systems, architected and shipped end to end with live interactive stages.
+                  Six selected projects, with implementation-focused case studies and clearly labelled UI walkthroughs.
                 </p>
               </div>
 
@@ -112,11 +112,11 @@ export default function Home() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
               <div className="lg:col-span-5 space-y-4">
                 <span className="inline-block px-3 py-1 rounded-full border border-[var(--border)] bg-[var(--surface-subtle)] text-[11px] font-mono text-[var(--muted-foreground)]">
-                  Live Stageshow Workbench
+                  Interactive UI Walkthroughs
                 </span>
                 <ScrollTextMask>
                   <h3 className="text-2xl md:text-3xl font-bold tracking-tight text-[var(--foreground)]">
-                    Watch the pipelines run live.
+                    Explore the workflows step by step.
                   </h3>
                 </ScrollTextMask>
                 <p className="text-sm md:text-base text-[var(--muted-foreground)] leading-relaxed">
@@ -198,11 +198,11 @@ export default function Home() {
         prefix="All of it, in"
         highlight="one spiral"
         suffix="."
-        description="Twenty-two builds, from weekend ML models to full-stack platforms. Scroll to unwind the spiral into the playing-card deck, then pick one."
+        description="A collection of 22 projects and experiments, including prototypes, coursework, ML applications, and full-stack builds. Open each case study to check its actual scope and available demo."
         anchors={[{ code: "4.1", label: "The index deck", href: "#archive" }]}
         stickers={[
           { content: "📁 ALL WORK", top: "8%", left: "24%", rotate: "-7deg" },
-          { content: "✸ 22 PROJECTS", top: "48%", left: "58%", rotate: "8deg" },
+          { content: "✸ 22 BUILDS", top: "48%", left: "58%", rotate: "8deg" },
           { content: "🖱 Pick one", top: "65%", left: "12%", rotate: "-4deg" },
         ]}
       />
