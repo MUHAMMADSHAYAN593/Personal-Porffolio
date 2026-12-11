@@ -16,7 +16,7 @@ const TRACKS = [
     y: 44,
     bendX: 340,
     endY: 44,
-    metric: "88/100 fit · 2026",
+    metric: "Sample report score",
   },
   {
     id: "deep-research-agent",
@@ -28,7 +28,7 @@ const TRACKS = [
     y: 80,
     bendX: 430,
     endY: 74,
-    metric: "12 anchored papers",
+    metric: "Research workflow",
   },
   {
     id: "architecture-visualizer",
@@ -40,7 +40,7 @@ const TRACKS = [
     y: 116,
     bendX: 520,
     endY: 108,
-    metric: "0ms cloud egress",
+    metric: "Local Ollama workflow",
   },
   {
     id: "roomify",
@@ -64,7 +64,7 @@ const TRACKS = [
     y: 188,
     bendX: 675,
     endY: 182,
-    metric: "48,895 listings · 84% F1",
+    metric: "48,895 listings · 0.84 weighted F1",
   },
   {
     id: "cinematch",
@@ -76,7 +76,7 @@ const TRACKS = [
     y: 224,
     bendX: 745,
     endY: 218,
-    metric: "42,000+ films · < 50ms",
+    metric: "42,000+ titles · sparse TF-IDF",
   },
   {
     id: "dha-head-office",
@@ -152,13 +152,13 @@ export default function ScrollTransitMap() {
                   className="w-2 h-2 rounded-full transition-colors"
                   style={{ backgroundColor: activeTrack.color }}
                 />
-                <span>Pinned Scroll-Driven Transit</span>
+                <span>Project Map · Scroll to Explore</span>
                 <span className="tabular-nums font-semibold text-[var(--foreground)]">
                   {Math.round(progress * 100)}%
                 </span>
               </div>
               <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight text-[var(--foreground)] inline-flex items-center gap-2">
-                <span>Open source Love!</span>
+                <span>Selected Projects</span>
                 <span aria-hidden="true">❤️</span>
               </h2>
             </div>

@@ -69,7 +69,7 @@ const STORY_ITEMS = [
   {
     id: "prepai",
     label: "PrepAI",
-    metric: "88/100",
+    metric: "Sample output",
     href: "/projects/prepai",
     variant: "light",
     tag: "LLM + Zod",
@@ -82,7 +82,7 @@ const STORY_ITEMS = [
   {
     id: "deep-research-agent",
     label: "Deep Research",
-    metric: "12 cites",
+    metric: "Sample citations",
     href: "/projects/deep-research-agent",
     variant: "light",
     tag: "Multi-Agent",
@@ -125,7 +125,7 @@ const STORY_ITEMS = [
     href: "/projects",
     variant: "transit",
     tag: "Transit Map",
-    summary: "NYC Housing ML (84% F1), CineMatch (<50ms TF-IDF), mobile apps, and production UI.",
+    summary: "NYC Housing ML (reported 0.84 weighted F1), CineMatch (sparse TF-IDF), mobile apps, and production UI.",
     accent: "#E5484D",
     Graphic: TransitGraphic,
     transit: true,

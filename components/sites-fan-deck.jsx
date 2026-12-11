@@ -12,7 +12,7 @@ const SHOWCASE_SITES = [
     slug: "prepai",
     title: "PrepAI",
     blurb: "Tailored interview dossiers via Zod gates",
-    domain: "prepai.shayan.dev",
+    domain: "CASE STUDY PREVIEW",
     accent: "#16A34A",
     bg: "#F8FAFC",
     dark: false,
@@ -22,7 +22,7 @@ const SHOWCASE_SITES = [
     slug: "deep-research-agent",
     title: "Deep Research",
     blurb: "Autonomous multi-agent literature pipeline",
-    domain: "research.shayan.dev",
+    domain: "CASE STUDY PREVIEW",
     accent: "#2563EB",
     bg: "#0F172A",
     dark: true,
@@ -32,7 +32,7 @@ const SHOWCASE_SITES = [
     slug: "architecture-visualizer",
     title: "Arch Canvas",
     blurb: "Plain English to interactive React Flow",
-    domain: "archcanvas.shayan.dev",
+    domain: "CASE STUDY PREVIEW",
     accent: "#8B5CF6",
     bg: "#18181B",
     dark: true,
@@ -42,7 +42,7 @@ const SHOWCASE_SITES = [
     slug: "roomify",
     title: "Roomify",
     blurb: "Browser 3D spatial room architect in WebGL",
-    domain: "roomify.shayan.dev",
+    domain: "CASE STUDY PREVIEW",
     accent: "#0EA5E9",
     bg: "#F0F9FF",
     dark: false,
@@ -52,7 +52,7 @@ const SHOWCASE_SITES = [
     slug: "nyc-house-type-predictor",
     title: "NYC Housing ML",
     blurb: "84% F1 classification on 48,895 listings",
-    domain: "nychousing.shayan.dev",
+    domain: "CASE STUDY PREVIEW",
     accent: "#F59E0B",
     bg: "#111113",
     dark: true,
@@ -61,8 +61,8 @@ const SHOWCASE_SITES = [
   {
     slug: "cinematch",
     title: "CineMatch",
-    blurb: "<50ms vector similarity across 42k+ titles",
-    domain: "cinematch.shayan.dev",
+    blurb: "Sparse TF-IDF similarity across 42k+ titles",
+    domain: "CASE STUDY PREVIEW",
     accent: "#E5484D",
     bg: "#FFF1F2",
     dark: false,
@@ -72,7 +72,7 @@ const SHOWCASE_SITES = [
     slug: "presidium",
     title: "Presidium",
     blurb: "Decision-driven governance simulation + ML grader",
-    domain: "presidium.shayan.dev",
+    domain: "CASE STUDY PREVIEW",
     accent: "#6366F1",
     bg: "#EEF2FF",
     dark: false,
@@ -82,7 +82,7 @@ const SHOWCASE_SITES = [
     slug: "restate",
     title: "ReState",
     blurb: "Full-stack real estate marketplace & discovery",
-    domain: "restate.shayan.dev",
+    domain: "CASE STUDY PREVIEW",
     accent: "#10B981",
     bg: "#064E3B",
     dark: true,
@@ -92,7 +92,7 @@ const SHOWCASE_SITES = [
     slug: "mystery-message",
     title: "Mystery Message",
     blurb: "Anonymous Q&A SaaS with AI prompt suggestions",
-    domain: "mystery.shayan.dev",
+    domain: "CASE STUDY PREVIEW",
     accent: "#A855F7",
     bg: "#1E1B4B",
     dark: true,
@@ -102,7 +102,7 @@ const SHOWCASE_SITES = [
     slug: "ai-social-media-post-generator",
     title: "Social AI Studio",
     blurb: "Multi-channel copy & thread generation engine",
-    domain: "social.shayan.dev",
+    domain: "CASE STUDY PREVIEW",
     accent: "#EC4899",
     bg: "#FDF2F8",
     dark: false,
@@ -112,7 +112,7 @@ const SHOWCASE_SITES = [
     slug: "lumina-edit",
     title: "Lumina Edit",
     blurb: "In-browser visual editor & preset pipeline",
-    domain: "lumina.shayan.dev",
+    domain: "CASE STUDY PREVIEW",
     accent: "#F97316",
     bg: "#1C1917",
     dark: true,
@@ -122,7 +122,7 @@ const SHOWCASE_SITES = [
     slug: "uber-clone",
     title: "RideFlow Mobile",
     blurb: "Cross-platform route & fare estimation app",
-    domain: "rideflow.shayan.dev",
+    domain: "CASE STUDY PREVIEW",
     accent: "#06B6D4",
     bg: "#ECFEFF",
     dark: false,
@@ -151,7 +151,7 @@ export default function SitesFanDeck() {
             <div className="inline-flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.18em] text-[var(--muted-foreground)] mb-2">
               <span className="text-[#EF532D] font-bold">02.2</span>
               <span>●</span>
-              <span>Built by me, shipped as products</span>
+              <span>Selected projects &amp; prototypes</span>
             </div>
             <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-[var(--foreground)]">
               Sites &amp; apps I&apos;ve built<span className="text-[#EF532D]">.</span>
@@ -159,7 +159,7 @@ export default function SitesFanDeck() {
           </div>
 
           <p className="text-xs font-mono text-[var(--muted-foreground)] max-w-[230px] leading-relaxed">
-            Twelve highlights. Hover the fan, pick a window, go explore.
+            Twelve project previews. Open a case study to see the scope, implementation notes, and any available live demo.
           </p>
         </div>
 
@@ -168,7 +168,7 @@ export default function SitesFanDeck() {
           <div className="flex items-center justify-between text-[10px] font-mono text-[var(--muted-foreground)] mb-8">
             <span className="inline-flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-              SHIPPED &amp; INTERACTIVE
+              PROJECT PREVIEWS · CASE STUDIES
             </span>
             <span className="tabular-nums">
               {String(active + 1).padStart(2, "0")} / {total}

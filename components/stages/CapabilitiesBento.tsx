@@ -246,7 +246,7 @@ function SparseDiagramTile({ theme, accent }: { theme: "light" | "dark"; accent:
   return (
     <section className="sh-tile" onMouseEnter={() => setHoverRun((n) => n + 1)}>
       <p className="sh-tile__copy">
-        <strong>Sparse TF-IDF similarity.</strong> Instant vector queries across 42,000+ titles with 90% less RAM.
+        <strong>Sparse TF-IDF similarity.</strong> On-demand vector comparisons across a 42,000+ title catalogue without materializing the full pairwise similarity matrix.
       </p>
       <div ref={ref} className="sh-tile__picture sh-bt-diag">
         <Stage<Beat>

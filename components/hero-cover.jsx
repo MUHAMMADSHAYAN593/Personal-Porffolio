@@ -405,36 +405,13 @@ export default function HeroCover() {
               <div className="hero-float__inner hero-float__inner--f">
                 <div className="hero-chart-card">
                   <div className="hero-chart-card__head">
-                    <span>Inference throughput</span>
-                    <span className="hero-chart-card__delta">
-                      +42%
-                      <ArrowUpRight className="w-3 h-3" />
-                    </span>
+                    <span>Inference workflow · UI concept</span>
+                    <span className="hero-chart-card__delta">Illustrative</span>
                   </div>
                   <div className="hero-chart-card__value">
-                    12.4k <small>tokens / sec</small>
+                    Prompt → Model → Output
                   </div>
-                  <svg viewBox="0 0 208 64" className="hero-chart-card__spark" aria-hidden="true">
-                    <defs>
-                      <linearGradient id="hero-chart-fill" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#FFD18A" stopOpacity="0.34" />
-                        <stop offset="100%" stopColor="#FFD18A" stopOpacity="0" />
-                      </linearGradient>
-                    </defs>
-                    <path
-                      d="M2 56 C 20 54, 28 46, 44 48 S 72 38, 88 41 S 116 28, 132 31 S 160 16, 178 19 S 196 8, 206 10 L 206 64 L 2 64 Z"
-                      fill="url(#hero-chart-fill)"
-                    />
-                    <path
-                      d="M2 56 C 20 54, 28 46, 44 48 S 72 38, 88 41 S 116 28, 132 31 S 160 16, 178 19 S 196 8, 206 10"
-                      fill="none"
-                      stroke="#FFD9A3"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                    />
-                    <circle cx="206" cy="10" r="3.2" fill="#FFE8C4" />
-                    <circle cx="206" cy="10" r="7" fill="none" stroke="rgba(255,232,196,.35)" />
-                  </svg>
+                  <div className="hero-chart-card__spark-label">Illustrative UI · no benchmark data</div>
                 </div>
               </div>
             </div>

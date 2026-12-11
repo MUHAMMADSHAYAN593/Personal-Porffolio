@@ -23,8 +23,8 @@ const MILESTONES = [
     headline: "ML Intern",
     subhead: "FLYRANK AI · SEARCH & LLMS",
     description:
-      "Engineered organic visibility automation and Python data pipelines across LLM answer engines.",
-    stamp: "ACCEPTED",
+      "Contributed to search-visibility workflows and Python-based analysis of brand presence in AI answer engines.",
+    stamp: "INTERNSHIP",
     bg: "#FFFFFF",
     icon: "⚡",
   },
@@ -64,22 +64,22 @@ const MILESTONES = [
   {
     num: "06",
     year: "2026",
-    headline: "<50ms Query",
+    headline: "Sparse TF-IDF",
     subhead: "CINEMATCH · 42,000+ TITLES",
     description:
-      "Sparse TF-IDF cosine similarity API reducing RAM footprint by 90% in FastAPI.",
-    stamp: "BENCHMARK",
+      "On-demand sparse cosine similarity avoids building a full 42,000 × 42,000 similarity matrix in memory.",
+    stamp: "IMPLEMENTATION",
     bg: "#FFFFFF",
     icon: "🎬",
   },
   {
     num: "07",
-    year: "2025",
-    headline: "Python Dev",
+    year: "2026",
+    headline: "Python Developer",
     subhead: "DECODELABS · KARACHI",
     description:
       "Authored, tested, and debugged modular Python automation tools with team delivery cycles.",
-    stamp: "PRODUCTION",
+    stamp: "TEAM EXPERIENCE",
     bg: "#F3E8FF",
     icon: "🐍",
   },
@@ -96,7 +96,7 @@ const MILESTONES = [
   },
 ];
 
-const YEARS = ["All", "2026", "2025", "2024"];
+const YEARS = ["All", "2026", "2024"];
 
 const STAMPS = [
   "DHA HEAD OFFICE",
