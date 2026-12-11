@@ -125,7 +125,7 @@ const STORY_ITEMS = [
     href: "/projects",
     variant: "transit",
     tag: "Transit Map",
-    summary: "NYC Housing ML (84% F1), CineMatch (<50ms TF-IDF), mobile apps, and production UI.",
+    summary: "NYC Housing ML (reported 0.84 weighted F1), CineMatch (sparse TF-IDF), mobile apps, and production UI.",
     accent: "#E5484D",
     Graphic: TransitGraphic,
     transit: true,
