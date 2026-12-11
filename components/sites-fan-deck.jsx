@@ -61,7 +61,7 @@ const SHOWCASE_SITES = [
   {
     slug: "cinematch",
     title: "CineMatch",
-    blurb: "<50ms vector similarity across 42k+ titles",
+    blurb: "Sparse TF-IDF similarity across 42k+ titles",
     domain: "CASE STUDY PREVIEW",
     accent: "#E5484D",
     bg: "#FFF1F2",
