@@ -96,7 +96,7 @@ const MILESTONES = [
   },
 ];
 
-const YEARS = ["All", "2026", "2025", "2024"];
+const YEARS = ["All", "2026", "2024"];
 
 const STAMPS = [
   "DHA HEAD OFFICE",
