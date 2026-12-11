@@ -405,13 +405,15 @@ export default function HeroCover() {
               <div className="hero-float__inner hero-float__inner--f">
                 <div className="hero-chart-card">
                   <div className="hero-chart-card__head">
-                    <span>Local inference workflow</span>
-                    <span className="hero-chart-card__delta">Concept</span>
+                    <span>Inference workflow · UI concept</span>
+                    <span className="hero-chart-card__delta">Illustrative</span>
                   </div>
                   <div className="hero-chart-card__value">
                     Prompt → Model → Output
                   </div>
-                  <svg viewBox="0 0 208 64" className="hero-chart-card__spark" aria-hidden="true">
+                  <div className="hero-chart-card__spark-label">Prompt → Model → Output · no benchmark data</div>
+                  {/* Decorative sparkline removed: no measured throughput benchmark is claimed. */}
+                  {false && <svg viewBox="0 0 208 64" className="hero-chart-card__spark" aria-hidden="true">
                     <defs>
                       <linearGradient id="hero-chart-fill" x1="0" y1="0" x2="0" y2="1">
                         <stop offset="0%" stopColor="#FFD18A" stopOpacity="0.34" />
@@ -431,7 +433,7 @@ export default function HeroCover() {
                     />
                     <circle cx="206" cy="10" r="3.2" fill="#FFE8C4" />
                     <circle cx="206" cy="10" r="7" fill="none" stroke="rgba(255,232,196,.35)" />
-                  </svg>
+                  </svg>}
                 </div>
               </div>
             </div>
