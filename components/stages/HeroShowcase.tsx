@@ -295,7 +295,7 @@ function ResearchHero({ theme, accent }: { theme: "light" | "dark"; accent: stri
 
         return (
           <>
-            <Window url="research.shayan.dev" title="Deep Research Agent" className="sh-hero-win">
+            <Window url="UI WALKTHROUGH" title="Deep Research Agent" className="sh-hero-win">
               <div className="sh-res-body">
                 <div className="sh-res-prompt-row">
                   <div style={{ flex: 1 }}>
@@ -451,7 +451,7 @@ function ArchHero({ theme, accent }: { theme: "light" | "dark"; accent: string }
 
         return (
           <>
-            <Window url="canvas.shayan.dev" title="Architecture Visualizer" className="sh-hero-win">
+            <Window url="UI WALKTHROUGH" title="Architecture Visualizer" className="sh-hero-win">
               <div className="sh-arch-body">
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10 }}>
                   <div style={{ flex: 1 }}>
