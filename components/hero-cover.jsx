@@ -405,14 +405,11 @@ export default function HeroCover() {
               <div className="hero-float__inner hero-float__inner--f">
                 <div className="hero-chart-card">
                   <div className="hero-chart-card__head">
-                    <span>Inference throughput</span>
-                    <span className="hero-chart-card__delta">
-                      +42%
-                      <ArrowUpRight className="w-3 h-3" />
-                    </span>
+                    <span>Local inference workflow</span>
+                    <span className="hero-chart-card__delta">Concept</span>
                   </div>
                   <div className="hero-chart-card__value">
-                    12.4k <small>tokens / sec</small>
+                    Prompt → Model → Output
                   </div>
                   <svg viewBox="0 0 208 64" className="hero-chart-card__spark" aria-hidden="true">
                     <defs>
