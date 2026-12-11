@@ -412,7 +412,6 @@ export default function HeroCover() {
                     Prompt → Model → Output
                   </div>
                   <div className="hero-chart-card__spark-label">Illustrative UI · no benchmark data</div>
-}
                 </div>
               </div>
             </div>
